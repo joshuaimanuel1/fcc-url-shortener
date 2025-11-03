@@ -27,15 +27,18 @@ app.get("/", function (req, res) {
 });
 
 // =======================================================
-// === INI LOGIKA UTAMA UNTUK PROYEK ===
+// === LOGIKA UTAMA UNTUK PROYEK ===
 // =======================================================
 
-// 3. ENDPOINT POST UNTUK MEMBUAT URL PENDEK (Tes 2 & 4)
+/**
+ * Endpoint #1: POST /api/shorturl
+ * Menerima URL panjang, memvalidasi, menyimpan, dan mengembalikan JSON
+ */
 app.post("/api/shorturl", (req, res) => {
   // Ambil URL yang di-POST dari form. Nama 'url' berasal dari <input name="url">
   const originalUrl = req.body.url;
 
-  // --- Validasi URL (Tes 4) ---
+  // --- Validasi URL (Memenuhi Permintaan 4) ---
   let parsedUrl;
   try {
     // 1. Coba parse URL-nya.
@@ -75,7 +78,7 @@ app.post("/api/shorturl", (req, res) => {
       shortUrl = urlDatabase.length;
     }
 
-    // 5. Kembalikan JSON sesuai permintaan (Tes 2)
+    // 5. Kembalikan JSON sesuai permintaan (Memenuhi Permintaan 2)
     res.json({
       original_url: originalUrl,
       short_url: shortUrl,
@@ -83,7 +86,11 @@ app.post("/api/shorturl", (req, res) => {
   });
 });
 
-// 4. ENDPOINT GET UNTUK REDIRECT (Tes 3)
+/**
+ * Endpoint #2: GET /api/shorturl/<short_url>
+ * Menerima ID pendek dan me-redirect ke URL asli
+ * (Memenuhi Permintaan 3)
+ */
 app.get("/api/shorturl/:short_url", (req, res) => {
   // Ambil ID dari parameter URL, misal: '1', '2', dst.
   const shortUrlId = req.params.short_url;
